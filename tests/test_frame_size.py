@@ -34,8 +34,8 @@ def test_resize_survives_a_reconnect(camera, google) -> None:
     with camera.stream(size=SIZE) as stream:
         frames = stream.frames()
         next(frames)
-        dropped_at = datetime.now(UTC)
         background_loop.run(google.drop())
+        dropped_at = datetime.now(UTC)
         frame = next(frames)
         while frame.time < dropped_at:
             frame = next(frames)

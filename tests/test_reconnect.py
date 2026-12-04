@@ -13,8 +13,8 @@ def test_stream_reconnects_after_a_drop(camera, google) -> None:
     with camera.stream() as stream:
         frames = stream.frames()
         next(frames)
-        dropped_at = datetime.now(UTC)
         background_loop.run(google.drop())
+        dropped_at = datetime.now(UTC)
         frame = next(frames)
         while frame.time < dropped_at:
             frame = next(frames)
