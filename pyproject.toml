@@ -5,14 +5,14 @@ description = "Quick access to Google Nest Cameras for Python developers"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "aiortc>=1.17.0",
+    "aiortc>=1.17.2",
     "httpx>=0.29.0",
     "numpy>=2.5.5",
 ]
 
 [project.optional-dependencies]
 onepassword = [
-    "onepassword-sdk>=0.4.2",
+    "onepassword-sdk>=0.5.0",
 ]
 images = [
     "pillow>=13.0.0",
@@ -25,7 +25,7 @@ notebooks = [
 ]
 
 [build-system]
-requires = ["uv_build>=0.8.0,<0.12"]
+requires = ["uv_build>=0.8.0,<0.14"]
 build-backend = "uv_build"
 
 [tool.pytest.ini_options]
@@ -51,7 +51,7 @@ dev = [
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "ruff>=0.17.6",
-    "ty>=0.0.112",
+    "ty>=1.1.0",
 ]
 
 [tool.ty.src]
